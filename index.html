@@ -23,6 +23,790 @@ button,input,select{font:inherit;color:inherit}
 [hidden]{display:none!important}
 
 /* header */
+.top{flex:none;display:flex;flex-wrap:wrap;align-items:center;column-gap:32px;padding:0 28px;min-height:62px;background:var(--white);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;min-width:190px}
+.mark{width:30px;height:30px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-weight:600;font-size:15px}
+.brand b{font-family:var(--cond);font-weight:600;font-size:19px;letter-spacing:-.2px}
+.tabs{display:flex;gap:28px;height:62px}
+.tabs button{white-space:nowrap;background:none;border:0;padding:0;height:100%;cursor:pointer;color:var(--muted);font-weight:500;border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--green)}
+.team{margin-left:auto;display:flex;align-items:center;gap:14px;color:var(--muted);font-size:13px}
+.team{padding:8px 0}.team .names{color:var(--ink);font-weight:500}
+.linkbtn{white-space:nowrap;background:none;border:0;padding:0;color:var(--green);font-weight:500;cursor:pointer;font-size:13px}
+.linkbtn:hover{text-decoration:underline}
+
+/* two panes */
+main{flex:1;min-height:0}
+.tab{display:none;height:100%}
+.tab.active{display:grid;grid-template-columns:minmax(400px,470px) 1fr}
+.rail{display:flex;flex-direction:column;min-height:0;background:var(--white);border-right:1px solid var(--line)}
+.rail-in{flex:1;overflow:auto;padding:30px 30px 24px}
+.rail-act{flex:none;display:flex;gap:6px;align-items:center;padding:14px 30px;border-top:1px solid var(--line);background:var(--white)}
+.rail-act .sp{flex:1}
+.canvas{overflow:auto;padding:36px 48px 64px;scroll-behavior:smooth}
+.canvas-in{max-width:960px}
+h1{font-family:var(--cond);font-weight:600;font-size:28px;line-height:1.1;letter-spacing:-.4px;margin:0 0 6px}
+.lede{color:var(--muted);margin:0 0 26px;font-size:13.5px;max-width:52ch}
+.grp{margin-top:26px}
+.grp>h3{font-size:13.5px;font-weight:600;margin:0 0 12px}
+.grp>h3 small{font-weight:400;color:var(--muted);margin-left:6px}
+
+/* fields */
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px}
+.f{display:flex;flex-direction:column;gap:5px;min-width:0;font-size:12.5px;color:var(--muted)}
+.f.wide{grid-column:1/-1}
+.f input,.f select,.rail select,.rail input{width:100%;min-width:0;padding:9px 11px;border:1px solid transparent;border-radius:7px;background:var(--field);font-size:14px;color:var(--ink);transition:background .15s,border-color .15s}
+.f input:hover,.f select:hover{background:#E7EAE4}
+.f input:focus,.f select:focus{background:var(--white);border-color:var(--green);outline:none;box-shadow:0 0 0 3px var(--green-2)}
+.f input::placeholder{color:#A4ABA5}
+.f em{font-style:normal;font-size:11.5px;color:var(--faint)}
+.invalid{border-color:var(--neg)!important;background:var(--neg-2)!important}
+.fe{color:var(--neg);font-size:11.5px}.fe:empty{display:none}
+.inline{display:flex;gap:6px}
+
+/* buttons */
+.btn{border:0;border-radius:8px;padding:10px 16px;font-weight:500;cursor:pointer;background:none;color:var(--ink)}
+.btn:hover{background:var(--field)}
+.btn.primary{background:var(--green);color:#fff;padding:10px 20px}
+.btn.primary:hover{background:#0B4D39}
+.btn.small{padding:7px 12px;font-size:12.5px;background:var(--field);white-space:nowrap;flex:none}
+.btn.small:hover{background:#E3E6E0}
+.add{margin-top:14px;width:100%;border:1px dashed #BFC6BF;border-radius:8px;background:none;padding:11px;color:var(--green);font-weight:500;cursor:pointer}
+.add:hover{background:var(--green-2);border-color:var(--green)}
+
+/* source blocks */
+.src{position:relative;padding:16px 0 18px 16px;border-bottom:1px solid var(--line)}
+.src::before{content:"";position:absolute;left:0;top:16px;bottom:18px;width:3px;border-radius:2px;background:var(--line)}
+.src[data-c=equity]::before{background:var(--green)}.src[data-c=preference]::before{background:var(--ochre)}.src[data-c=debt]::before{background:var(--indigo)}
+.src-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.src-top b{font-size:13px;font-weight:600}
+.src-fields{margin-top:12px}
+.rm{background:none;border:0;color:var(--faint);cursor:pointer;font-size:12.5px;padding:2px 4px}
+.rm:hover{color:var(--neg)}
+
+/* year table */
+.yt{width:100%;border-collapse:collapse;font-size:13px}
+.yt th{font-weight:500;color:var(--muted);text-align:left;padding:0 6px 6px 0;font-size:12px}
+.yt td{padding:3px 6px 3px 0;vertical-align:middle}
+.yt td:first-child{color:var(--muted);width:42px}
+.yt .y-der{text-align:right;color:var(--muted);white-space:nowrap;padding-right:0}
+.yt .f input{padding:8px 9px}
+.hint{font-size:12px;color:var(--faint);margin:8px 0 0}
+.even{display:flex;gap:6px;align-items:center;margin:0 0 12px;font-size:12.5px;color:var(--muted)}
+.even input{flex:1}
+
+/* readout */
+.ro-k{font-size:13.5px;color:var(--muted);margin:0}
+.ro-fig{font-family:var(--cond);font-weight:600;font-size:clamp(56px,7vw,96px);line-height:.95;letter-spacing:-2.5px;margin:6px 0 4px}
+.ro-sub{color:var(--muted);margin:0 0 26px;max-width:70ch}
+.ro-sub b{color:var(--ink);font-weight:600}
+.verdict{display:inline-block;font-family:var(--cond);font-weight:600;font-size:15px;padding:3px 11px;border-radius:20px;margin-bottom:10px}
+.verdict.accept{background:var(--green-2);color:var(--pos)}.verdict.reject{background:var(--neg-2);color:var(--neg)}.verdict.neutral{background:var(--warn-2);color:var(--warn)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));border-top:1px solid var(--ink);border-bottom:1px solid var(--line)}
+.stat{padding:14px 18px 14px 0}
+.stat+.stat{padding-left:18px;border-left:1px solid var(--line)}
+.stat dt{font-size:12.5px;color:var(--muted)}
+.stat dd{margin:2px 0 0;font-family:var(--cond);font-weight:600;font-size:26px;letter-spacing:-.4px;line-height:1.15}
+.stat small{font-size:12px;color:var(--faint)}
+.stat.pos dd{color:var(--pos)}.stat.neg dd{color:var(--neg)}
+.pos{color:var(--pos)}.neg{color:var(--neg)}
+
+/* sections in canvas */
+.sec{margin-top:44px}
+.sec>h2{font-family:var(--cond);font-weight:600;font-size:20px;letter-spacing:-.2px;margin:0 0 4px}
+.sec>p.d{color:var(--muted);margin:0 0 14px;font-size:13.5px;max-width:72ch}
+.tbl{width:100%;border-collapse:collapse;font-size:13.5px}
+.tbl th{font-weight:500;font-size:12.5px;color:var(--muted);text-align:left;padding:8px 12px 8px 0;border-bottom:1px solid var(--ink);white-space:nowrap}
+.tbl td{padding:9px 12px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl .n{text-align:right;white-space:nowrap}
+.tbl tfoot td{font-weight:600;border-bottom:0;border-top:1px solid var(--ink)}
+.tbl td small{display:block;color:var(--faint);font-size:12px;margin-top:2px}
+.scroll{overflow-x:auto}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:13px}
+.tag::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.tag.equity{color:var(--green)}.tag.preference{color:var(--ochre)}.tag.debt{color:var(--indigo)}
+.tag.accept{color:var(--pos)}.tag.reject{color:var(--neg)}.tag.neutral{color:var(--faint)}
+.bar{display:flex;height:12px;border-radius:6px;overflow:hidden;gap:2px;margin:14px 0 8px}
+.key{display:flex;gap:20px;flex-wrap:wrap;font-size:12.5px;color:var(--muted)}
+.key i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.work{border-left:2px solid var(--green);padding:4px 0 4px 16px;line-height:1.95;font-size:13.5px;overflow-x:auto}
+.work .c{color:var(--muted)}
+.work+.work{margin-top:18px}
+.work h4{margin:0;font-size:13px;font-weight:600}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.chart{width:100%;height:auto;display:block}
+.chart .gl{stroke:#E2E5DF}.chart .zero{stroke:#7E8781;stroke-width:1.2}
+.chart .tk{font-size:11px;fill:#7A837D;font-family:var(--sans)}
+.chart .al{font-size:11.5px;fill:#4F5953;font-weight:500;font-family:var(--sans)}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin-top:6px}
+.legend i{display:inline-block;width:16px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.alert{padding:14px 18px;border-radius:8px;margin-bottom:18px;font-size:13.5px}
+.alert ul{margin:6px 0 0;padding-left:18px}
+.alert.bad{background:var(--neg-2);color:#7A1A12}.alert.warn{background:var(--warn-2);color:#5F3E00}
+.empty{padding:80px 0;color:var(--muted);max-width:42ch}
+.empty b{display:block;font-family:var(--cond);font-weight:600;font-size:22px;color:var(--ink);margin-bottom:6px}
+.sugg{padding:16px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:10px 1fr;gap:14px}
+.sugg::before{content:"";width:8px;height:8px;border-radius:50%;margin-top:7px;background:var(--warn)}
+.sugg.high::before{background:var(--neg)}.sugg.ok::before{background:var(--pos)}.sugg.info::before{background:var(--indigo)}
+.sugg h4{margin:0;font-size:14px;font-weight:600}
+.sugg .imp{color:var(--muted);font-size:13.5px}
+.sugg ul{margin:6px 0 0;padding-left:18px;font-size:13.5px}
+.cta{margin-top:28px}
+details.notes{margin-top:56px;border-top:1px solid var(--line);padding-top:18px}
+details.notes summary{cursor:pointer;font-weight:600;color:var(--green);list-style:none}
+details.notes summary::-webkit-details-marker{display:none}
+details.notes summary::before{content:"+ ";}
+details.notes[open] summary::before{content:"− ";}
+details.notes .tbl{margin-top:14px}
+details.notes p{max-width:75ch;color:#38423D}
+.aid{background:var(--green-2);border-radius:8px;padding:12px 16px;font-size:13.5px;margin-top:14px}
+
+@media (max-width:1050px){
+  body{height:auto;display:block}
+  .top{flex-wrap:wrap;height:auto;padding:12px 18px 0;gap:8px 20px}
+  .tabs{order:3;width:100%;height:44px;overflow-x:auto;gap:22px}
+  .team{margin-left:0;width:100%;flex-wrap:wrap;row-gap:4px}
+  .tab.active{display:block}
+  .rail{border-right:0;border-bottom:1px solid var(--line)}
+  .rail-in{overflow:visible;padding:24px 18px}
+  .rail-act{position:sticky;bottom:0;padding:12px 18px;z-index:2}
+  .canvas{overflow:visible;padding:28px 18px 48px}
+  .two{grid-template-columns:1fr}
+}
+@media (max-width:480px){.fields{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.canvas{scroll-behavior:auto}*{transition:none!important}}
+@media print{
+  body{height:auto;display:block;background:#fff}
+  .top .tabs,.rail,.team .linkbtn,.cta,details.notes{display:none!important}
+  .tab{display:block!important;page-break-after:always}
+  .canvas{overflow:visible;padding:20px 0}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="mark">₹</span><b>FinDash</b></div>
+  <nav class="tabs" role="tablist">
+    <button role="tab" data-tab="tab1" aria-selected="true">Cost of capital</button>
+    <button role="tab" data-tab="tab2" aria-selected="false">Capital budgeting</button>
+    <button role="tab" data-tab="tab3" aria-selected="false">Working capital</button>
+  </nav>
+  <div class="team">Team <span class="names">Purav Patil, Tanishka Mahindrakar, Unnati Patro, Jayraj Lachmapure, Shravan Garad</span><button class="linkbtn" onclick="window.print()">Print or save PDF</button></div>
+</header>
+
+<main>
+<!-- ========================= TAB 1 ========================= -->
+<section class="tab active" id="tab1">
+  <aside class="rail">
+    <div class="rail-in">
+      <h1>Cost of capital</h1>
+      <p class="lede">List every long-term source of funds, classify it, and enter its terms. Each source's cost is weighted by its share of total funds to give the WACC.</p>
+      <div class="fields">
+        <label class="f"><span>Corporate tax rate (%)</span><input type="text" inputmode="decimal" id="coc-tax" placeholder="30"><small class="fe"></small></label>
+        <label class="f"><span>Weights</span><select id="coc-basis"><option value="book">Book value</option><option value="market">Market value</option></select></label>
+      </div>
+      <div class="grp"><h3>Sources of capital</h3><div id="src-list"></div>
+        <button class="add" id="add-src">Add a source</button></div>
+    </div>
+    <div class="rail-act">
+      <button class="btn primary" id="coc-calc">Calculate WACC</button><span class="sp"></span>
+      <button class="btn" id="coc-sample">Sample</button><button class="btn" id="coc-reset">Clear</button>
+    </div>
+  </aside>
+  <div class="canvas"><div class="canvas-in">
+    <div id="coc-out"></div>
+    <details class="notes">
+      <summary>Formulas and concepts</summary>
+      <table class="tbl">
+        <tr><th>Source</th><th>Class</th><th>Cost formula</th><th>Reasoning</th></tr>
+        <tr><td>Equity, dividend growth</td><td>Equity</td><td>Ke = D₁ / NP + g, where D₁ = D₀(1 + g)</td><td>Dividend yield plus expected growth</td></tr>
+        <tr><td>Equity, CAPM</td><td>Equity</td><td>Ke = Rf + β(Rm − Rf)</td><td>Risk-free return plus a premium for systematic risk</td></tr>
+        <tr><td>Equity, earnings–price</td><td>Equity</td><td>Ke = EPS / NP</td><td>Suits stable, no-growth earnings</td></tr>
+        <tr><td>Retained earnings</td><td>Equity</td><td>Kr = Ke, or Ke(1 − tp)(1 − b)</td><td>Opportunity cost of shareholders' money; no flotation cost</td></tr>
+        <tr><td>Irredeemable preference</td><td>Preference</td><td>Kp = D / NP</td><td>Fixed dividend from post-tax profit, so no tax shield</td></tr>
+        <tr><td>Redeemable preference</td><td>Preference</td><td>Kp = [D + (RV − NP)/n] ÷ [(RV + NP)/2]</td><td>Approximate yield to redemption</td></tr>
+        <tr><td>Irredeemable debentures</td><td>Debt</td><td>Kd = I(1 − t) / NP</td><td>Interest is tax-deductible</td></tr>
+        <tr><td>Redeemable debentures</td><td>Debt</td><td>Kd = [I(1 − t) + (RV − NP)/n] ÷ [(RV + NP)/2]</td><td>Approximate after-tax yield to maturity</td></tr>
+        <tr><td>Term loan, public deposits</td><td>Debt</td><td>Kd = r(1 − t)</td><td>Raised at par with no flotation cost</td></tr>
+      </table>
+      <p><b>WACC = Σ wᵢ kᵢ</b>, with wᵢ = amount of the source ÷ total funds. NP (net proceeds) = issue price minus flotation cost. Book weights use balance-sheet values and are stable; market weights reflect what investors currently pay and are theoretically preferred.</p>
+      <div class="aid"><b>Debt is deductible.</b> Only debt gets the (1 − t) adjustment. Costs usually rise with investor risk: debt, then preference, then retained earnings, then new equity. WACC becomes the hurdle rate for Capital budgeting.</div>
+    </details>
+  </div></div>
+</section>
+
+<!-- ========================= TAB 2 ========================= -->
+<section class="tab" id="tab2">
+  <aside class="rail">
+    <div class="rail-in">
+      <h1>Capital budgeting</h1>
+      <p class="lede">Enter the outlay and the cash each year brings in. The project is tested on six measures and given a recommendation.</p>
+      <div class="fields">
+        <label class="f wide"><span>Project</span><input type="text" id="cb-name" placeholder="e.g. New packaging line"></label>
+        <label class="f"><span>Initial investment (₹)</span><input type="text" inputmode="decimal" id="cb-i0"><small class="fe"></small></label>
+        <label class="f"><span>Project life (years)</span><input type="text" inputmode="numeric" id="cb-n"><small class="fe"></small></label>
+        <div class="f wide"><span>Discount rate (%)</span><div class="inline"><input type="text" inputmode="decimal" id="cb-k"><button class="btn small" id="cb-usewacc">Use WACC</button></div><small class="fe"></small></div>
+        <label class="f"><span>Salvage value (₹)</span><input type="text" inputmode="decimal" id="cb-sal" placeholder="0"><em>Received in the final year</em><small class="fe"></small></label>
+        <label class="f"><span>Working capital (₹)</span><input type="text" inputmode="decimal" id="cb-wc" placeholder="0"><em>Invested now, released at the end</em><small class="fe"></small></label>
+      </div>
+      <div class="grp"><h3>Yearly figures</h3>
+        <div class="fields" style="margin-bottom:14px">
+          <label class="f"><span>Entered as</span><select id="cb-mode"><option value="cfat">Cash flow after tax</option><option value="pat">Profit after tax</option></select></label>
+          <div class="f"><span>Same every year</span><div class="inline"><input type="text" inputmode="decimal" id="cb-even" placeholder="₹"><button class="btn small" id="cb-fill">Fill</button></div></div>
+        </div>
+        <table class="yt" id="cb-years"><thead><tr><th>Year</th><th id="cb-h-in">CFAT (₹)</th><th>Depreciation (₹)</th><th id="cb-h-der" style="text-align:right">PAT</th></tr></thead><tbody></tbody></table>
+        <p class="hint">Depreciation fills in as straight-line, (investment − salvage) ÷ life. It only affects ARR. <button class="linkbtn" id="cb-deprst">Reset to straight-line</button></p>
+      </div>
+      <div class="grp"><h3>Decision targets <small>optional</small></h3>
+        <div class="fields">
+          <label class="f"><span>Target payback (years)</span><input type="text" inputmode="decimal" id="cb-tpb"><small class="fe"></small></label>
+          <label class="f"><span>Cut-off ARR (%)</span><input type="text" inputmode="decimal" id="cb-tarr" placeholder="Uses discount rate"><small class="fe"></small></label>
+          <label class="f wide"><span>ARR measured on</span><select id="cb-arrb"><option value="avg">Average investment</option><option value="init">Initial investment</option></select></label>
+        </div>
+      </div>
+    </div>
+    <div class="rail-act">
+      <button class="btn primary" id="cb-calc">Evaluate project</button><span class="sp"></span>
+      <button class="btn" id="cb-sample">Sample</button><button class="btn" id="cb-reset">Clear</button>
+    </div>
+  </aside>
+  <div class="canvas"><div class="canvas-in">
+    <div id="cb-out"></div>
+    <details class="notes">
+      <summary>Formulas and concepts</summary>
+      <table class="tbl">
+        <tr><th>Measure</th><th>Formula</th><th>Accept if</th><th>Strength</th><th>Limitation</th></tr>
+        <tr><td>Payback</td><td>Years until cumulative cash flow equals the outlay</td><td>Within target</td><td>Simple; signals liquidity and risk</td><td>Ignores time value and later cash flows</td></tr>
+        <tr><td>Discounted payback</td><td>Same, using present values</td><td>Within target or life</td><td>Adds time value</td><td>Still ignores cash flows after payback</td></tr>
+        <tr><td>ARR</td><td>Average PAT ÷ average investment, where average investment = ½(I − S) + S + WC</td><td>Above cut-off</td><td>Uses accounting data</td><td>Profit not cash; no time value</td></tr>
+        <tr><td>NPV</td><td>Σ CFₜ / (1 + k)ᵗ − C₀</td><td>Above zero</td><td>Absolute wealth added</td><td>Needs k; not a percentage</td></tr>
+        <tr><td>IRR</td><td>The r at which NPV = 0</td><td>Above k</td><td>Intuitive percentage return</td><td>Several or no IRRs for irregular cash flows; assumes reinvestment at IRR</td></tr>
+        <tr><td>Profitability index</td><td>PV of inflows ÷ C₀</td><td>Above 1</td><td>Ranks projects when capital is rationed</td><td>Can disagree with NPV on project size</td></tr>
+      </table>
+      <p>NPV and IRR can rank mutually exclusive projects differently when they differ in size, timing of cash flows or life. NPV wins: it assumes reinvestment at the cost of capital and measures wealth directly. For one independent project, NPV &gt; 0, IRR &gt; k and PI &gt; 1 always agree.</p>
+      <div class="aid"><b>NIP the project.</b> NPV above zero, IRR above k, PI above 1: accept. Payback tells you how fast; NPV tells you how much.</div>
+    </details>
+  </div></div>
+</section>
+
+<!-- ========================= TAB 3 ========================= -->
+<section class="tab" id="tab3">
+  <aside class="rail">
+    <div class="rail-in">
+      <h1>Working capital</h1>
+      <p class="lede">Enter a year's costs and sales and the average balances held. The operating cycle, the funds it ties up and ways to shorten it are worked out.</p>
+      <div class="grp" style="margin-top:0"><h3>Annual figures (₹)</h3>
+        <div class="fields">
+          <label class="f"><span>Raw material consumed</span><input type="text" inputmode="decimal" id="wc-rm"><small class="fe"></small></label>
+          <label class="f"><span>Cost of production</span><input type="text" inputmode="decimal" id="wc-cop"><em>Materials, labour, overheads</em><small class="fe"></small></label>
+          <label class="f"><span>Cost of goods sold</span><input type="text" inputmode="decimal" id="wc-cogs"><small class="fe"></small></label>
+          <label class="f"><span>Credit sales</span><input type="text" inputmode="decimal" id="wc-cs"><small class="fe"></small></label>
+          <label class="f"><span>Credit purchases</span><input type="text" inputmode="decimal" id="wc-cp"><small class="fe"></small></label>
+          <label class="f"><span>Days in the year</span><select id="wc-days"><option value="360">360</option><option value="365">365</option></select></label>
+        </div></div>
+      <div class="grp"><h3>Average balances held (₹)</h3>
+        <div class="fields">
+          <label class="f"><span>Raw material stock</span><input type="text" inputmode="decimal" id="wc-arm"><small class="fe"></small></label>
+          <label class="f"><span>Work-in-progress</span><input type="text" inputmode="decimal" id="wc-awip"><small class="fe"></small></label>
+          <label class="f"><span>Finished goods</span><input type="text" inputmode="decimal" id="wc-afg"><small class="fe"></small></label>
+          <label class="f"><span>Debtors</span><input type="text" inputmode="decimal" id="wc-adr"><small class="fe"></small></label>
+          <label class="f"><span>Creditors (unpaid suppliers)</span><input type="text" inputmode="decimal" id="wc-acr"><small class="fe"></small></label>
+          <label class="f"><span>Outstanding expenses</span><input type="text" inputmode="decimal" id="wc-oe" placeholder="0"><small class="fe"></small></label>
+          <label class="f"><span>Minimum cash</span><input type="text" inputmode="decimal" id="wc-cash" placeholder="0"><small class="fe"></small></label>
+          <label class="f"><span>Safety margin (%)</span><input type="text" inputmode="decimal" id="wc-mg" placeholder="0"><small class="fe"></small></label>
+        </div></div>
+      <div class="grp"><h3>Target days <small>used for suggestions</small></h3>
+        <div class="fields">
+          <label class="f"><span>Raw material, at most</span><input type="text" inputmode="decimal" id="wt-rm"><small class="fe"></small></label>
+          <label class="f"><span>Work-in-progress, at most</span><input type="text" inputmode="decimal" id="wt-wip"><small class="fe"></small></label>
+          <label class="f"><span>Finished goods, at most</span><input type="text" inputmode="decimal" id="wt-fg"><small class="fe"></small></label>
+          <label class="f"><span>Debtors, at most</span><input type="text" inputmode="decimal" id="wt-dr"><small class="fe"></small></label>
+          <label class="f"><span>Creditors, at least</span><input type="text" inputmode="decimal" id="wt-cr"><small class="fe"></small></label>
+        </div></div>
+    </div>
+    <div class="rail-act">
+      <button class="btn primary" id="wc-calc">Estimate working capital</button><span class="sp"></span>
+      <button class="btn" id="wc-sample">Sample</button><button class="btn" id="wc-reset">Clear</button>
+    </div>
+  </aside>
+  <div class="canvas"><div class="canvas-in">
+    <div id="wc-out"></div>
+    <details class="notes">
+      <summary>Formulas and concepts</summary>
+      <table class="tbl">
+        <tr><th>Stage</th><th>Days</th><th>Daily base</th></tr>
+        <tr><td>Raw material holding</td><td>Average RM stock ÷ (RM consumed ÷ days)</td><td>RM consumed</td></tr>
+        <tr><td>Work-in-progress</td><td>Average WIP ÷ (cost of production ÷ days)</td><td>Cost of production</td></tr>
+        <tr><td>Finished goods holding</td><td>Average FG ÷ (COGS ÷ days)</td><td>Cost of goods sold</td></tr>
+        <tr><td>Debtors collection</td><td>Average debtors ÷ (credit sales ÷ days)</td><td>Credit sales</td></tr>
+        <tr><td>Creditors payment</td><td>Average creditors ÷ (credit purchases ÷ days)</td><td>Credit purchases</td></tr>
+      </table>
+      <p>The <b>gross operating cycle</b> runs from buying materials to collecting cash from customers. Subtract the credit suppliers give and you get the <b>net operating cycle</b> (cash conversion cycle): the days the firm finances itself. <b>Permanent</b> working capital is the minimum always needed; <b>temporary</b> working capital rises and falls with the season. Financing can follow a matching, conservative or aggressive approach.</p>
+      <div class="aid"><b>R, W, F, D minus C.</b> Raw material, work-in-progress, finished goods and debtors make the gross cycle; subtract creditors for the net cycle. Shorten the first four or lengthen the last and less money is tied up.</div>
+    </details>
+  </div></div>
+</section>
+</main>
+
+<script>
+'use strict';
+/* ---------- utilities ---------- */
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const isNum=x=>typeof x==='number'&&isFinite(x);
+const n2=(x,d=2)=>isNum(x)?x.toLocaleString('en-IN',{minimumFractionDigits:d,maximumFractionDigits:d}):'–';
+const pct=(x,d=2)=>isNum(x)?(x*100).toFixed(d)+'%':'–';
+const inr=(x,d=0)=>isNum(x)?(x<0?'−':'')+'₹'+Math.abs(x).toLocaleString('en-IN',{minimumFractionDigits:d,maximumFractionDigits:d}):'–';
+const inrS=v=>{const a=Math.abs(v),s=v<0?'−':'';return a>=1e7?s+'₹'+(a/1e7).toFixed(1)+' Cr':a>=1e5?s+'₹'+(a/1e5).toFixed(1)+' L':a>=1e3?s+'₹'+(a/1e3).toFixed(0)+'K':s+'₹'+a.toFixed(0)};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const C={green:'#0F5D45',green2:'#5E9C84',ochre:'#A3622B',indigo:'#3D5A9E',grey:'#9AA39C',neg:'#B3261E',ink:'#18211D'};
+
+function markErr(el,msg){el.classList.add('invalid');const f=el.closest('.f');const fe=f&&f.querySelector('.fe');if(fe)fe.textContent=msg;}
+function clearErrs(root){$$('.invalid',root).forEach(e=>e.classList.remove('invalid'));$$('.fe',root).forEach(e=>e.textContent='');}
+function readNum(el,label,rules,errs){
+  rules=rules||{};const req=rules.req!==false;
+  const raw=(el.value||'').trim().replace(/[,₹\s]/g,'').replace(/%$/,'');
+  if(raw===''){if(!req)return('def' in rules)?rules.def:0;return bad('is required');}
+  if(!/^[-+]?(\d+\.?\d*|\.\d+)(e[-+]?\d+)?$/i.test(raw))return bad('must be a number');
+  const v=Number(raw);
+  if(rules.int&&!Number.isInteger(v))return bad('must be a whole number');
+  if(rules.min!==undefined&&(rules.minEx?v<=rules.min:v<rules.min))return bad(rules.minEx?`must be more than ${rules.min}`:`can't be less than ${rules.min}`);
+  if(rules.max!==undefined&&(rules.maxEx?v>=rules.max:v>rules.max))return bad(rules.maxEx?`must be less than ${rules.max}`:`can't be more than ${rules.max}`);
+  return v;
+  function bad(m){const fm=m.replace(/^is /,'').replace(/^./,c=>c.toUpperCase());markErr(el,fm);errs.push(`${label} ${m}.`);return NaN;}
+}
+function msgBox(errs,warns){
+  let h='';
+  if(errs.length)h+=`<div class="alert bad"><b>${errs.length} input${errs.length>1?'s need':' needs'} fixing before results can be shown</b><ul>${errs.map(e=>`<li>${esc(e)}</li>`).join('')}</ul></div>`;
+  if(warns&&warns.length)h+=`<div class="alert warn"><b>Worth checking</b><ul>${warns.map(e=>`<li>${esc(e)}</li>`).join('')}</ul></div>`;
+  return h;
+}
+const emptyState=(t,m)=>`<div class="empty"><b>${t}</b>${m}</div>`;
+function showOut(el,html){el.innerHTML=html;const c=el.closest('.canvas');if(c)c.scrollTop=0;const bad=el.closest('.tab').querySelector('.rail .invalid');if(bad&&html.includes('alert bad'))bad.scrollIntoView({block:'center',behavior:'smooth'});}
+function npvAt(r,flows){let s=0;for(let t=0;t<flows.length;t++)s+=flows[t]/Math.pow(1+r,t);return s;}
+function bisect(f,lo,hi){let flo=f(lo);for(let i=0;i<200;i++){const mid=(lo+hi)/2,fm=f(mid);if(Math.abs(fm)<1e-10)return mid;if(flo*fm<0)hi=mid;else{lo=mid;flo=fm;}}return(lo+hi)/2;}
+function findIRRs(flows){
+  const f=r=>npvAt(r,flows),roots=[];let pr=-0.99,pv=f(pr);
+  for(let i=1;i<=4396;i++){const r=-0.99+i*0.0025,v=f(r);
+    if(v===0)roots.push(r);else if(pv!==0&&pv*v<0)roots.push(bisect(f,pr,r));pr=r;pv=v;}
+  return roots.filter((r,i,a)=>i===0||Math.abs(r-a[i-1])>1e-6);
+}
+function niceTicks(min,max,count=5){
+  if(min===max){min-=1;max+=1;}const step0=(max-min)/count,mag=Math.pow(10,Math.floor(Math.log10(step0))),e=step0/mag;
+  const step=(e>=7.5?10:e>=3.5?5:e>=1.5?2:1)*mag;const lo=Math.floor(min/step)*step,hi=Math.ceil(max/step)*step,t=[];
+  for(let v=lo;v<=hi+step/2;v+=step)t.push(Math.abs(v)<step*1e-9?0:+v.toPrecision(12));return t;
+}
+function lineChart({series,xFmt,yFmt,xLabel,yLabel,vlines=[],dots=[],xTicks}){
+  const W=560,H=300,m={l:66,r:14,t:22,b:46};
+  const xs=series.flatMap(s=>s.pts.map(p=>p[0])),ys=series.flatMap(s=>s.pts.map(p=>p[1])).concat([0]);
+  const xMin=Math.min(...xs),xMax=Math.max(...xs),yt=niceTicks(Math.min(...ys),Math.max(...ys)),yMin=yt[0],yMax=yt[yt.length-1];
+  const X=x=>m.l+(x-xMin)/((xMax-xMin)||1)*(W-m.l-m.r),Y=y=>H-m.b-(y-yMin)/((yMax-yMin)||1)*(H-m.t-m.b);
+  let g='';
+  yt.forEach(v=>{g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" class="gl${v===0?' zero':''}"/><text x="${m.l-8}" y="${Y(v)+4}" text-anchor="end" class="tk">${yFmt(v)}</text>`;});
+  (xTicks||niceTicks(xMin,xMax,6).filter(v=>v>=xMin-1e-9&&v<=xMax+1e-9)).forEach(v=>{g+=`<text x="${X(v)}" y="${H-m.b+17}" text-anchor="middle" class="tk">${xFmt(v)}</text>`;});
+  vlines.forEach(l=>{if(l.x<xMin||l.x>xMax)return;g+=`<line x1="${X(l.x)}" x2="${X(l.x)}" y1="${m.t}" y2="${H-m.b}" stroke="${l.color}" stroke-dasharray="4 4" stroke-width="1.3"/><text x="${X(l.x)+5}" y="${m.t+10}" class="al" fill="${l.color}">${l.label}</text>`;});
+  series.forEach(s=>{g+=`<path d="${s.pts.map((p,i)=>(i?'L':'M')+X(p[0]).toFixed(1)+','+Y(p[1]).toFixed(1)).join('')}" fill="none" stroke="${s.color}" stroke-width="2.2" ${s.dash?'stroke-dasharray="6 5"':''} stroke-linejoin="round"/>`;
+    if(s.marks)s.pts.forEach(p=>{g+=`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="3.2" fill="${s.color}"/>`;});});
+  dots.forEach(d=>{if(d.x<xMin||d.x>xMax)return;g+=`<circle cx="${X(d.x)}" cy="${Y(d.y)}" r="5.5" fill="#F2F3EF" stroke="${d.color}" stroke-width="2.5"/><text x="${X(d.x)}" y="${Y(d.y)-12}" text-anchor="middle" class="al" fill="${d.color}">${d.label}</text>`;});
+  g+=`<text x="${(m.l+W-m.r)/2}" y="${H-8}" text-anchor="middle" class="al">${xLabel}</text><text transform="translate(13 ${(m.t+H-m.b)/2}) rotate(-90)" text-anchor="middle" class="al">${yLabel}</text>`;
+  return `<svg viewBox="0 0 ${W} ${H}" class="chart" role="img" aria-label="${yLabel} by ${xLabel}">${g}</svg><div class="legend">${series.map(s=>`<span><i style="background:${s.color}"></i>${s.name}</span>`).join('')}</div>`;
+}
+/* tabs */
+function showTab(id){$$('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===id));$$('.tab').forEach(t=>t.classList.toggle('active',t.id===id));}
+$$('.tabs button').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
+
+/* ===================== TAB 1 : COST OF CAPITAL ===================== */
+const CLASS={equity:{name:'Equity',color:C.green},preference:{name:'Preference',color:C.ochre},debt:{name:'Debt',color:C.indigo}};
+const fD={k:'D',label:'Dividend per share (₹)',rules:{min:0}};
+const fDt={k:'dt',label:'Dividend given is',type:'select',opts:[['D0','D₀, just paid'],['D1','D₁, expected next year']]};
+const fG={k:'g',label:'Growth rate g (%)',pct:1,rules:{min:-50,max:50}};
+const fP={k:'P',label:'Share price P₀ (₹)',rules:{min:0,minEx:true}};
+const fF={k:'f',label:'Flotation cost (% of price)',pct:1,rules:{min:0,max:100,maxEx:true,req:false},ph:'0'};
+const fFV={k:'FV',label:'Face value (₹)',rules:{min:0,minEx:true}};
+const fIP={k:'IP',label:'Issue or market price (₹)',rules:{min:0,minEx:true}};
+const fRV={k:'RV',label:'Redemption value (₹)',rules:{min:0,minEx:true}};
+const fN={k:'n',label:'Years to redemption',rules:{min:1,max:100,int:true}};
+const WHY_EQ='Equity shares are ownership capital with a residual claim; dividends are not a legal obligation.';
+const WHY_DEBT='It is borrowed money with contractual, tax-deductible interest, so it is debt.';
+const WHY_PREF='Preference shares carry a fixed dividend and priority over equity, but they are share capital, not a loan, and the dividend is not tax-deductible.';
+function yieldSolve(NP,Cp,RV,n){const f=k=>{let s=0;for(let t=1;t<=n;t++)s+=Cp/Math.pow(1+k,t);return s+RV/Math.pow(1+k,n)-NP;};const lo=-0.9,hi=10;return f(lo)*f(hi)>0?NaN:bisect(f,lo,hi);}
+const ddmD1=v=>v.dt==='D0'?v.D*(1+v.g):v.D;
+const npLine=(price,f,lbl)=>f>0?`NP = ${n2(price)} × (1 − ${pct(f)}) = ₹${n2(price*(1-f))}`:`<span class="c">No flotation cost, so NP = ${lbl} = ₹${n2(price)}</span>`;
+const SOURCES={
+  eq_ddm:{name:'Equity shares (dividend growth model)',short:'Equity, DDM',cls:'equity',why:WHY_EQ,fields:[fD,fDt,fG,fP,fF],
+    calc(v){const D1=ddmD1(v),NP=v.P*(1-v.f),k=D1/NP+v.g,s=[],w=[];
+      if(v.dt==='D0')s.push(`D₁ = D₀ × (1 + g) = ${n2(v.D)} × (1 + ${pct(v.g)}) = ₹${n2(D1)}`);
+      s.push(npLine(v.P,v.f,'P₀'));s.push(`Ke = D₁ / NP + g = ${n2(D1)} / ${n2(NP)} + ${pct(v.g)} = <b>${pct(k)}</b>`);
+      if(D1===0)w.push('The dividend is zero, so this model gives Ke = g. CAPM may suit better.');return{k,steps:s,warns:w};}},
+  eq_capm:{name:'Equity shares (CAPM)',short:'Equity, CAPM',cls:'equity',why:WHY_EQ,
+    fields:[{k:'Rf',label:'Risk-free rate Rf (%)',pct:1,rules:{min:0,max:50}},{k:'B',label:'Beta β',rules:{min:-3,max:5}},{k:'Rm',label:'Market return Rm (%)',pct:1,rules:{min:-50,max:100}}],
+    calc(v){const k=v.Rf+v.B*(v.Rm-v.Rf);return{k,steps:[`Market risk premium = Rm − Rf = ${pct(v.Rm)} − ${pct(v.Rf)} = ${pct(v.Rm-v.Rf)}`,`Ke = Rf + β(Rm − Rf) = ${pct(v.Rf)} + ${n2(v.B)} × ${pct(v.Rm-v.Rf)} = <b>${pct(k)}</b>`],warns:v.Rm<v.Rf?['Rm is below Rf, a negative market risk premium.']:[]};}},
+  eq_ep:{name:'Equity shares (earnings–price)',short:'Equity, E/P',cls:'equity',why:WHY_EQ,
+    fields:[{k:'E',label:'Earnings per share (₹)',rules:{min:0,minEx:true}},fP,fF],
+    calc(v){const NP=v.P*(1-v.f),k=v.E/NP;return{k,steps:[npLine(v.P,v.f,'P₀'),`Ke = EPS / NP = ${n2(v.E)} / ${n2(NP)} = <b>${pct(k)}</b>`]};}},
+  re:{name:'Retained earnings',short:'Retained earnings',cls:'equity',why:'Retained earnings are profits that belong to equity shareholders and are ploughed back, so they are part of equity.',
+    fields:[fD,fDt,fG,fP,{k:'tp',label:'Shareholders\' personal tax (%)',pct:1,rules:{min:0,max:100,maxEx:true,req:false},ph:'0'},{k:'b',label:'Brokerage (%)',pct:1,rules:{min:0,max:100,maxEx:true,req:false},ph:'0'}],
+    calc(v){const D1=ddmD1(v),ke=D1/v.P+v.g,k=ke*(1-v.tp)*(1-v.b),s=[];
+      if(v.dt==='D0')s.push(`D₁ = ${n2(v.D)} × (1 + ${pct(v.g)}) = ₹${n2(D1)}`);
+      s.push(`Ke without flotation = D₁ / P₀ + g = ${n2(D1)} / ${n2(v.P)} + ${pct(v.g)} = ${pct(ke)}`);
+      s.push(v.tp>0||v.b>0?`Kr = Ke × (1 − tp) × (1 − b) = ${pct(ke)} × (1 − ${pct(v.tp)}) × (1 − ${pct(v.b)}) = <b>${pct(k)}</b>`:`Kr = Ke = <b>${pct(k)}</b> <span class="c">(opportunity cost, no flotation)</span>`);return{k,steps:s};}},
+  pref_irr:{name:'Irredeemable preference shares',short:'Irredeemable preference',cls:'preference',why:WHY_PREF,
+    fields:[{k:'r',label:'Dividend rate (% of face value)',pct:1,rules:{min:0,max:100}},fFV,fIP,fF],
+    calc(v){const D=v.r*v.FV,NP=v.IP*(1-v.f),k=D/NP;return{k,steps:[`D = ${pct(v.r)} × ${n2(v.FV)} = ₹${n2(D)}`,npLine(v.IP,v.f,'issue price'),`Kp = D / NP = ${n2(D)} / ${n2(NP)} = <b>${pct(k)}</b>`]};}},
+  pref_red:{name:'Redeemable preference shares',short:'Redeemable preference',cls:'preference',why:WHY_PREF,
+    fields:[{k:'r',label:'Dividend rate (% of face value)',pct:1,rules:{min:0,max:100}},fFV,fIP,fF,fRV,fN],
+    calc(v){const D=v.r*v.FV,NP=v.IP*(1-v.f),k=(D+(v.RV-NP)/v.n)/((v.RV+NP)/2),ex=yieldSolve(NP,D,v.RV,v.n);
+      return{k,steps:[`D = ${pct(v.r)} × ${n2(v.FV)} = ₹${n2(D)}`,npLine(v.IP,v.f,'issue price'),`Kp = [D + (RV − NP)/n] ÷ [(RV + NP)/2] = [${n2(D)} + (${n2(v.RV)} − ${n2(NP)})/${v.n}] ÷ [(${n2(v.RV)} + ${n2(NP)})/2] = <b>${pct(k)}</b>`,`<span class="c">Exact yield by trial and error: ${pct(ex)}</span>`]};}},
+  deb_irr:{name:'Irredeemable debentures',short:'Irredeemable debentures',cls:'debt',why:WHY_DEBT,
+    fields:[{k:'r',label:'Coupon rate (% of face value)',pct:1,rules:{min:0,max:100}},fFV,fIP,fF],
+    calc(v,t){const I=v.r*v.FV,NP=v.IP*(1-v.f),k=I*(1-t)/NP;return{k,steps:[`I = ${pct(v.r)} × ${n2(v.FV)} = ₹${n2(I)}`,npLine(v.IP,v.f,'issue price'),`Kd = I(1 − t) / NP = ${n2(I)} × (1 − ${pct(t)}) / ${n2(NP)} = <b>${pct(k)}</b>`,`<span class="c">Before tax: I / NP = ${pct(I/NP)}</span>`]};}},
+  deb_red:{name:'Redeemable debentures or bonds',short:'Redeemable debentures',cls:'debt',why:WHY_DEBT,
+    fields:[{k:'r',label:'Coupon rate (% of face value)',pct:1,rules:{min:0,max:100}},fFV,fIP,fF,fRV,fN],
+    calc(v,t){const I=v.r*v.FV,NP=v.IP*(1-v.f),It=I*(1-t),k=(It+(v.RV-NP)/v.n)/((v.RV+NP)/2),ex=yieldSolve(NP,It,v.RV,v.n),pre=(I+(v.RV-NP)/v.n)/((v.RV+NP)/2);
+      return{k,steps:[`I = ${pct(v.r)} × ${n2(v.FV)} = ₹${n2(I)}, so I(1 − t) = ${n2(I)} × (1 − ${pct(t)}) = ₹${n2(It)}`,npLine(v.IP,v.f,'issue price'),`Kd = [I(1 − t) + (RV − NP)/n] ÷ [(RV + NP)/2] = [${n2(It)} + (${n2(v.RV)} − ${n2(NP)})/${v.n}] ÷ [(${n2(v.RV)} + ${n2(NP)})/2] = <b>${pct(k)}</b>`,`<span class="c">Before-tax yield ${pct(pre)}; exact after-tax yield by trial and error ${pct(ex)}</span>`]};}},
+  loan:{name:'Term loan',short:'Term loan',cls:'debt',why:WHY_DEBT,fields:[{k:'r',label:'Interest rate (%)',pct:1,rules:{min:0,max:100}}],
+    calc(v,t){const k=v.r*(1-t);return{k,steps:[`Kd = r(1 − t) = ${pct(v.r)} × (1 − ${pct(t)}) = <b>${pct(k)}</b>`]};}},
+  dep:{name:'Public deposits',short:'Public deposits',cls:'debt',why:WHY_DEBT,fields:[{k:'r',label:'Interest rate (%)',pct:1,rules:{min:0,max:100}}],
+    calc(v,t){const k=v.r*(1-t);return{k,steps:[`Kd = r(1 − t) = ${pct(v.r)} × (1 − ${pct(t)}) = <b>${pct(k)}</b>`]};}},
+};
+function renderFields(row,vals){
+  const def=SOURCES[$('.s-type',row).value];
+  $('.src-fields',row).innerHTML=def.fields.map(fd=>fd.type==='select'
+    ?`<label class="f"><span>${fd.label}</span><select data-k="${fd.k}">${fd.opts.map(o=>`<option value="${o[0]}">${o[1]}</option>`).join('')}</select></label>`
+    :`<label class="f"><span>${fd.label}</span><input type="text" inputmode="decimal" data-k="${fd.k}" placeholder="${fd.ph||''}"><small class="fe"></small></label>`).join('');
+  def.fields.forEach(fd=>{if(vals[fd.k]!==undefined&&vals[fd.k]!=='')$(`[data-k="${fd.k}"]`,row).value=vals[fd.k];});
+}
+function collectVals(row){const o={};$$('[data-k]',row).forEach(e=>o[e.dataset.k]=e.value);return o;}
+function renumber(){$$('#src-list .src').forEach((r,i)=>$('.src-top b',r).textContent='Source '+(i+1));}
+function syncBasis(){const m=$('#coc-basis').value==='market';$$('#src-list .src').forEach(r=>{$('.f-bv',r).hidden=m;$('.f-mv',r).hidden=!m;});}
+function addSource(type,cls,vals,bv,mv){
+  const row=document.createElement('div');row.className='src';
+  row.innerHTML=`<div class="src-top"><b></b><button class="rm" type="button">Remove</button></div>
+    <div class="fields">
+      <label class="f wide"><span>Type of source</span><select class="s-type">${Object.entries(SOURCES).map(([k,s])=>`<option value="${k}">${s.name}</option>`).join('')}</select></label>
+      <label class="f"><span>Classify as</span><select class="s-cls"><option value="">Choose a class</option><option value="equity">Equity</option><option value="preference">Preference</option><option value="debt">Debt</option></select><small class="fe"></small></label>
+      <label class="f f-bv"><span>Book value (₹)</span><input type="text" inputmode="decimal" class="s-bv"><small class="fe"></small></label>
+      <label class="f f-mv"><span>Market value (₹)</span><input type="text" inputmode="decimal" class="s-mv"><small class="fe"></small></label>
+    </div><div class="fields src-fields"></div>`;
+  $('.s-type',row).value=type||'eq_ddm';$('.s-cls',row).value=cls||'';row.dataset.c=cls||'';
+  $('.s-bv',row).value=bv||'';$('.s-mv',row).value=mv||'';
+  renderFields(row,vals||{});
+  $('.s-type',row).onchange=()=>renderFields(row,collectVals(row));
+  $('.s-cls',row).onchange=e=>{row.dataset.c=e.target.value;e.target.classList.remove('invalid');e.target.closest('.f').querySelector('.fe').textContent='';};
+  $('.rm',row).onclick=()=>{row.remove();renumber();};
+  $('#src-list').append(row);renumber();syncBasis();
+}
+let lastWACC=null;
+function calcCOC(){
+  const root=$('#tab1');clearErrs(root);const errs=[],warns=[];
+  const t=readNum($('#coc-tax'),'Tax rate',{min:0,max:100,maxEx:true},errs)/100;
+  const basis=$('#coc-basis').value,rows=$$('#src-list .src'),res=[];
+  if(!rows.length)errs.push('Add at least one source of capital.');
+  rows.forEach((row,i)=>{
+    const def=SOURCES[$('.s-type',row).value],tag=`Source ${i+1} (${def.short})`,clsEl=$('.s-cls',row),cls=clsEl.value;
+    if(!cls){markErr(clsEl,'Choose equity, preference or debt');errs.push(`${tag}: choose a class.`);}
+    else if(cls!==def.cls){markErr(clsEl,`Incorrect. This is ${CLASS[def.cls].name.toLowerCase()}`);errs.push(`${tag} is classified as ${CLASS[cls].name.toLowerCase()}, but it is ${CLASS[def.cls].name.toLowerCase()}. ${def.why}`);}
+    const amt=readNum($(basis==='book'?'.s-bv':'.s-mv',row),`${tag}: ${basis} value`,{min:0,minEx:true},errs);
+    const v={};
+    def.fields.forEach(fd=>{const el=$(`[data-k="${fd.k}"]`,row);if(fd.type==='select'){v[fd.k]=el.value;return;}const x=readNum(el,`${tag}: ${fd.label.replace(/ \(.*\)/,'').toLowerCase()}`,fd.rules,errs);v[fd.k]=fd.pct?x/100:x;});
+    if(!Object.values(v).every(x=>typeof x==='string'||isNum(x))||(def.cls==='debt'&&!isNum(t)))return;
+    if(v.n!==undefined&&v.RV<v.FV*0.5)warns.push(`${tag}: the redemption value is far below face value.`);
+    const r=def.calc(v,t);
+    if(!isNum(r.k)){errs.push(`${tag}: the cost could not be worked out from these inputs.`);return;}
+    (r.warns||[]).forEach(w=>warns.push(`${tag}: ${w}`));
+    res.push({i:i+1,def,amt,k:r.k,steps:r.steps});
+  });
+  const out=$('#coc-out');
+  if(errs.length){showOut(out,msgBox(errs,warns));lastWACC=null;return;}
+  const total=res.reduce((a,r)=>a+r.amt,0);
+  res.forEach(r=>{r.w=r.amt/total;r.wk=r.w*r.k;});
+  const wacc=res.reduce((a,r)=>a+r.wk,0);lastWACC=wacc;
+  const byC={};Object.keys(CLASS).forEach(c=>{const rs=res.filter(r=>r.def.cls===c),w=rs.reduce((a,r)=>a+r.w,0);byC[c]={w,k:w?rs.reduce((a,r)=>a+r.wk,0)/w:NaN};});
+  const sorted=[...res].sort((a,b)=>a.k-b.k),ins=[];
+  ins.push(`The cheapest source is ${sorted[0].def.short.toLowerCase()} at ${pct(sorted[0].k)}; the most expensive is ${sorted[sorted.length-1].def.short.toLowerCase()} at ${pct(sorted[sorted.length-1].k)}.`);
+  if(byC.debt.w>0)ins.push(`Debt makes up ${pct(byC.debt.w,1)} of funds. Its tax-deductible interest pulls WACC down, but more debt raises financial risk and the return shareholders demand.`);
+  ins.push(`Projects of average risk should earn at least ${pct(wacc)} to add value.`);
+  if(byC.equity.w===0)warns.push('No equity source is included. Companies normally have equity capital.');
+  const dk=res.filter(r=>r.def.cls==='debt').map(r=>r.k),ek=res.filter(r=>r.def.cls==='equity').map(r=>r.k);
+  if(dk.length&&ek.length&&Math.max(...dk)>Math.min(...ek))warns.push('An after-tax cost of debt is higher than a cost of equity. Equity is riskier and should normally cost more.');
+  const used=Object.entries(CLASS).filter(([c])=>byC[c].w>0);
+  showOut(out,msgBox([],warns)+`
+    <p class="ro-k">Weighted average cost of capital</p>
+    <div class="ro-fig">${pct(wacc)}</div>
+    <p class="ro-sub">Using ${basis} value weights on total funds of <b>${inr(total)}</b> from ${res.length} source${res.length>1?'s':''}.</p>
+    <dl class="stats">${Object.entries(CLASS).map(([c,o])=>`<div class="stat"><dt>${c==='equity'?'Cost of equity':c==='debt'?'Cost of debt, after tax':'Cost of preference'}</dt><dd style="color:${byC[c].w?o.color:C.grey}">${byC[c].w?pct(byC[c].k):'Not used'}</dd><small>${byC[c].w?pct(byC[c].w,1)+' of funds':'No source of this class'}</small></div>`).join('')}</dl>
+    <div class="sec"><h2>Capital structure</h2>
+      <div class="bar">${used.map(([c,o])=>`<div style="flex:${byC[c].w};background:${o.color}"></div>`).join('')}</div>
+      <div class="key">${used.map(([c,o])=>`<span><i style="background:${o.color}"></i>${o.name} ${pct(byC[c].w,1)}</span>`).join('')}</div></div>
+    <div class="sec"><h2>Weighted cost of each source</h2>
+      <div class="scroll"><table class="tbl"><thead><tr><th>Source</th><th>Class</th><th class="n">Amount</th><th class="n">Weight</th><th class="n">Cost</th><th class="n">Weight × cost</th></tr></thead>
+      <tbody>${res.map(r=>`<tr><td>${r.def.name}</td><td><span class="tag ${r.def.cls}">${CLASS[r.def.cls].name}</span></td><td class="n">${inr(r.amt)}</td><td class="n">${n2(r.w,4)}</td><td class="n">${pct(r.k)}</td><td class="n">${pct(r.wk,3)}</td></tr>`).join('')}</tbody>
+      <tfoot><tr><td colspan="2">Total</td><td class="n">${inr(total)}</td><td class="n">1.0000</td><td></td><td class="n">${pct(wacc,3)}</td></tr></tfoot></table></div></div>
+    <div class="sec"><h2>Workings</h2>
+      ${res.map(r=>`<div class="work"><h4>Source ${r.i}: ${r.def.name}</h4>${r.steps.join('<br>')}</div>`).join('')}
+      <div class="work"><h4>Weighted average</h4>WACC = Σ wᵢkᵢ = ${res.map(r=>`${n2(r.w,4)} × ${pct(r.k)}`).join(' + ')} = <b>${pct(wacc)}</b></div></div>
+    <div class="sec"><h2>What it means</h2><ul style="margin:0;padding-left:18px;max-width:75ch">${ins.map(x=>`<li>${x}</li>`).join('')}</ul>
+      <button class="btn primary cta" id="to-cb">Use ${pct(wacc)} in capital budgeting</button></div>`);
+  $('#to-cb').onclick=()=>{$('#cb-k').value=(wacc*100).toFixed(2);showTab('tab2');$('#cb-k').focus();};
+}
+function cocSample(){
+  $('#src-list').innerHTML='';$('#coc-tax').value='30';$('#coc-basis').value='book';
+  addSource('eq_ddm','equity',{D:'2',dt:'D0',g:'8',P:'40',f:'5'},'10,00,000','18,00,000');
+  addSource('re','equity',{D:'2',dt:'D0',g:'8',P:'40'},'4,00,000','7,20,000');
+  addSource('pref_irr','preference',{r:'10',FV:'100',IP:'100',f:'2'},'2,00,000','1,90,000');
+  addSource('deb_red','debt',{r:'12',FV:'100',IP:'95',RV:'105',n:'5'},'6,00,000','5,70,000');
+  addSource('loan','debt',{r:'11'},'3,00,000','3,00,000');
+}
+function cocReset(){$('#src-list').innerHTML='';$('#coc-tax').value='';clearErrs($('#tab1'));addSource();lastWACC=null;
+  showOut($('#coc-out'),emptyState('No result yet','Fill in the tax rate and at least one source on the left, then calculate WACC.'));}
+$('#add-src').onclick=()=>addSource();
+$('#coc-basis').onchange=syncBasis;
+$('#coc-calc').onclick=calcCOC;$('#coc-sample').onclick=()=>{cocSample();calcCOC();};$('#coc-reset').onclick=cocReset;
+
+/* ===================== TAB 2 : CAPITAL BUDGETING ===================== */
+const rawNum=el=>{const r=(el.value||'').trim().replace(/[,₹\s]/g,'');return r===''?NaN:Number(r);};
+function cbBuildYears(){
+  const n=rawNum($('#cb-n'));if(!(Number.isInteger(n)&&n>=1&&n<=50))return;
+  const tb=$('#cb-years tbody'),old=$$('tr',tb).map(tr=>({cf:$('.y-cf',tr).value,dep:$('.y-dep',tr).value,auto:$('.y-dep',tr).dataset.auto}));
+  if(old.length===n)return;
+  tb.innerHTML='';
+  for(let i=0;i<n;i++){const o=old[i]||{cf:'',dep:'',auto:'1'},tr=document.createElement('tr');
+    tr.innerHTML=`<td>${i+1}</td><td><div class="f"><input type="text" inputmode="decimal" class="y-cf" aria-label="Year ${i+1} amount"><small class="fe"></small></div></td><td><div class="f"><input type="text" inputmode="decimal" class="y-dep" aria-label="Year ${i+1} depreciation"><small class="fe"></small></div></td><td class="y-der">–</td>`;
+    $('.y-cf',tr).value=o.cf;$('.y-dep',tr).value=o.dep;$('.y-dep',tr).dataset.auto=o.auto||'1';tb.append(tr);}
+  cbAutoDep();
+}
+function cbAutoDep(force){
+  const I=rawNum($('#cb-i0')),S=isNaN(rawNum($('#cb-sal')))?0:rawNum($('#cb-sal')),n=$$('#cb-years tbody tr').length;
+  if(isNum(I)&&n){const sl=(I-S)/n;$$('#cb-years .y-dep').forEach(e=>{if(force)e.dataset.auto='1';if(e.dataset.auto==='1')e.value=sl>=0?(+sl.toFixed(2)).toLocaleString('en-IN'):'';});}
+  cbLive();
+}
+function cbLive(){
+  const mode=$('#cb-mode').value;
+  $('#cb-h-in').textContent=mode==='cfat'?'CFAT (₹)':'PAT (₹)';$('#cb-h-der').textContent=mode==='cfat'?'PAT':'CFAT';
+  $$('#cb-years tbody tr').forEach(tr=>{const c=rawNum($('.y-cf',tr)),d=rawNum($('.y-dep',tr)),dd=isNaN(d)?0:d;$('.y-der',tr).textContent=isNum(c)?n2(mode==='cfat'?c-dd:c+dd,0):'–';});
+}
+$('#cb-n').addEventListener('input',cbBuildYears);
+['#cb-i0','#cb-sal'].forEach(s=>$(s).addEventListener('input',()=>cbAutoDep()));
+$('#cb-mode').onchange=cbLive;
+$('#cb-years').addEventListener('input',e=>{if(e.target.classList.contains('y-dep'))e.target.dataset.auto='0';cbLive();});
+$('#cb-fill').onclick=()=>{if(!$$('#cb-years .y-cf').length){markErr($('#cb-n'),'Enter the project life first');return;}$$('#cb-years .y-cf').forEach(e=>e.value=$('#cb-even').value);cbLive();};
+$('#cb-deprst').onclick=()=>cbAutoDep(true);
+$('#cb-usewacc').onclick=()=>{const el=$('#cb-k');clearErrs(el.closest('.f'));if(lastWACC===null){markErr(el,'Calculate WACC on the Cost of capital tab first');return;}el.value=(lastWACC*100).toFixed(2);};
+function payback(arr,C0){let c=0;for(let i=0;i<arr.length;i++){const prev=c;c+=arr[i];if(c>=C0-1e-9&&arr[i]>0)return{yrs:i+(C0-prev)/arr[i],i,prev};}return null;}
+const ym=y=>{const Y=Math.floor(y+1e-9),M=Math.round((y-Y)*12);return M===12?`${Y+1} years`:`${Y} years ${M} months`;};
+function calcCB(){
+  const root=$('#tab2');clearErrs(root);const errs=[],warns=[];
+  const I0=readNum($('#cb-i0'),'Initial investment',{min:0,minEx:true},errs);
+  const WC=readNum($('#cb-wc'),'Working capital',{min:0,req:false},errs);
+  const S=readNum($('#cb-sal'),'Salvage value',{min:0,req:false},errs);
+  const N=readNum($('#cb-n'),'Project life',{min:1,max:50,int:true},errs);
+  const k=readNum($('#cb-k'),'Discount rate',{min:0,max:100},errs)/100;
+  const tpb=readNum($('#cb-tpb'),'Target payback',{min:0,minEx:true,req:false,def:null},errs);
+  const tarrP=readNum($('#cb-tarr'),'Cut-off ARR',{min:-100,max:1000,req:false,def:null},errs),tarr=tarrP===null?null:tarrP/100;
+  const mode=$('#cb-mode').value,basis=$('#cb-arrb').value;
+  if(isNum(N)&&$$('#cb-years tbody tr').length!==N)cbBuildYears();
+  const inp=$$('#cb-years tbody tr').map((tr,i)=>({x:readNum($('.y-cf',tr),`Year ${i+1} ${mode==='cfat'?'cash flow':'profit'}`,{},errs),d:readNum($('.y-dep',tr),`Year ${i+1} depreciation`,{min:0,req:false},errs)}));
+  const out=$('#cb-out');
+  if(errs.length){showOut(out,msgBox(errs,[]));return;}
+  if(S>I0)warns.push('Salvage value is higher than the initial investment.');
+  const C0=I0+WC,yrs=[];let cum=0,cumPV=0;
+  inp.forEach((o,i)=>{const t=i+1,cfat=mode==='cfat'?o.x:o.x+o.d,pat=mode==='cfat'?o.x-o.d:o.x,term=t===N?S+WC:0,cf=cfat+term,pvf=1/Math.pow(1+k,t),pv=cf*pvf;cum+=cf;cumPV+=pv;yrs.push({t,cfat,pat,dep:o.d,term,cf,pvf,pv,cum,cumPV});});
+  const depSum=yrs.reduce((a,y)=>a+y.dep,0);
+  if(Math.abs(depSum-(I0-S))>1)warns.push(`Total depreciation of ${inr(depSum)} differs from investment minus salvage (${inr(I0-S)}). Only ARR is affected.`);
+  if(yrs.some(y=>y.cf<0))warns.push('Some years have negative cash flow, so the project may have several IRRs or none. Rely on NPV.');
+  const sumPV=cumPV,NPV=sumPV-C0,PI=sumPV/C0;
+  const pb=payback(yrs.map(y=>y.cf),C0),dpb=payback(yrs.map(y=>y.pv),C0);
+  const sumPAT=yrs.reduce((a,y)=>a+y.pat,0),avgPAT=sumPAT/N,avgInv=basis==='avg'?(I0-S)/2+S+WC:I0+WC,ARR=avgPAT/avgInv;
+  const flows=[-C0,...yrs.map(y=>y.cf)],irrs=findIRRs(flows),irr=irrs.length===1?irrs[0]:null;
+  const V=b=>b?'accept':'reject',crit=[];
+  crit.push({m:'Net present value',val:inr(NPV),rule:'Above zero',v:Math.abs(NPV)<0.5?'neutral':V(NPV>0)});
+  if(irr!==null)crit.push({m:'Internal rate of return',val:pct(irr),rule:`Above the ${pct(k)} discount rate`,v:Math.abs(irr-k)<1e-6?'neutral':V(irr>k)});
+  else crit.push({m:'Internal rate of return',val:irrs.length?irrs.map(r=>pct(r)).join(' and '):'None',rule:irrs.length?'Several IRRs, so this rule can\'t be applied':'NPV never reaches zero',v:'neutral'});
+  crit.push({m:'Profitability index',val:n2(PI,3),rule:'Above 1',v:Math.abs(PI-1)<1e-9?'neutral':V(PI>1)});
+  crit.push({m:'Payback period',val:pb?`${n2(pb.yrs)} years`:'Not recovered',rule:tpb!==null?`Within ${tpb} years`:'Within the project life',v:pb?V(tpb!==null?pb.yrs<=tpb+1e-9:true):'reject'});
+  crit.push({m:'Discounted payback',val:dpb?`${n2(dpb.yrs)} years`:'Not recovered',rule:tpb!==null?`Within ${tpb} years`:'Within the project life',v:dpb?V(tpb!==null?dpb.yrs<=tpb+1e-9:true):'reject'});
+  const arrT=tarr!==null?tarr:k;
+  crit.push({m:'Accounting rate of return',val:pct(ARR),rule:`At least ${pct(arrT)}${tarr===null?' (the discount rate, as no cut-off was given)':''}`,v:V(ARR>=arrT)});
+  const nAcc=crit.filter(c=>c.v==='accept').length,overall=crit[0].v;
+  const conflicts=crit.slice(1).filter(c=>c.v!=='neutral'&&c.v!==overall&&overall!=='neutral').map(c=>c.m.toLowerCase());
+  const name=esc($('#cb-name').value.trim()||'The project');
+  let tag,txt;
+  if(overall==='accept'){tag='Accept: the project is feasible';txt=`${name} adds <b>${inr(NPV)}</b> to shareholder wealth at a ${pct(k)} cost of capital${irr!==null?` and returns ${pct(irr)}, above that hurdle`:''}.`;}
+  else if(overall==='reject'){tag='Reject: the project is not feasible';txt=`${name} loses <b>${inr(-NPV)}</b> of shareholder wealth at a ${pct(k)} cost of capital${irr!==null?`; its ${pct(irr)} return falls short of the hurdle`:''}.`;}
+  else{tag='Marginal: accept or reject on other grounds';txt=`NPV is about zero, so the project only just earns its ${pct(k)} cost of capital. Strategic and qualitative factors should decide.`;}
+  txt+=` ${nAcc} of ${crit.length} measures favour it.`;
+  if(conflicts.length)txt+=` ${conflicts.join(' and ').replace(/^./,c=>c.toUpperCase())} ${conflicts.length>1?'point':'points'} the other way; NPV takes priority because it counts every cash flow at its present value.`;
+  if(overall==='accept'&&tpb!==null&&pb&&pb.yrs>tpb)txt+=' It creates value but takes longer than targeted to pay back, so liquidity risk is higher.';
+  let interp='';
+  if(irr!==null&&irr>0&&irr<1){const L=Math.floor(irr*100)/100,H=L+0.01,nL=npvAt(L,flows),nH=npvAt(H,flows),ii=L+nL/(nL-nH)*0.01;
+    interp=`<br><span class="c">Checked by interpolation: NPV at ${pct(L,0)} = ${inr(nL)}, at ${pct(H,0)} = ${inr(nH)}, so IRR ≈ ${pct(L,0)} + ${n2(nL,0)} ÷ (${n2(nL,0)} + ${n2(-nH,0)}) × 1% = ${pct(ii)}</span>`;}
+  const rMax=Math.min(Math.max(0.3,k*2,irr!==null?irr*1.5:0),2),prof=[];
+  for(let i=0;i<=80;i++){const r=rMax*i/80;prof.push([r,npvAt(r,flows)]);}
+  const ch1=lineChart({series:[{name:'NPV at each discount rate',color:C.green,pts:prof}],xFmt:v=>(v*100).toFixed(0)+'%',yFmt:inrS,xLabel:'Discount rate',yLabel:'NPV',
+    vlines:[{x:k,label:'k '+pct(k,1),color:C.ochre}],dots:irr!==null&&irr<=rMax?[{x:irr,y:0,label:'IRR '+pct(irr,1),color:C.green}]:[]});
+  const ch2=lineChart({series:[{name:'Cash recovered',color:C.green,marks:1,pts:[[0,-C0],...yrs.map(y=>[y.t,y.cum-C0])]},{name:'Present value recovered',color:C.indigo,dash:1,marks:1,pts:[[0,-C0],...yrs.map(y=>[y.t,y.cumPV-C0])]}],
+    xFmt:v=>String(v),yFmt:inrS,xLabel:'Year',yLabel:'Net position',xTicks:[0,...yrs.map(y=>y.t)].filter((v,i,a)=>a.length<=16||i%Math.ceil(a.length/12)===0)});
+  const sc=v=>v==='accept'?'pos':v==='reject'?'neg':'';
+  const short=[crit[1],crit[2],crit[3],crit[4],crit[5]];
+  showOut(out,msgBox([],warns)+`
+    <span class="verdict ${overall}">${tag}</span>
+    <p class="ro-k">Net present value at ${pct(k)}</p>
+    <div class="ro-fig ${overall==='reject'?'neg':''}">${inr(NPV)}</div>
+    <p class="ro-sub">${txt}</p>
+    <dl class="stats">${[['IRR',irr!==null?pct(irr):(irrs.length?'Several':'None'),irr!==null?'vs '+pct(k):'see below',crit[1].v],['Profitability index',n2(PI,3),'needs above 1',crit[2].v],['Payback',pb?n2(pb.yrs)+' yrs':'Not recovered',pb?ym(pb.yrs):'within life',crit[3].v],['Discounted payback',dpb?n2(dpb.yrs)+' yrs':'Not recovered',dpb?ym(dpb.yrs):'within life',crit[4].v],['ARR',pct(ARR),basis==='avg'?'on average investment':'on initial investment',crit[5].v]].map(s=>`<div class="stat ${sc(s[3])}"><dt>${s[0]}</dt><dd>${s[1]}</dd><small>${s[2]}</small></div>`).join('')}</dl>
+    <div class="sec"><h2>Decision by measure</h2>
+      <div class="scroll"><table class="tbl"><thead><tr><th>Measure</th><th class="n">Result</th><th>Accept if</th><th>Signal</th></tr></thead><tbody>
+      ${crit.map(c=>`<tr><td>${c.m}</td><td class="n">${c.val}</td><td>${c.rule}</td><td><span class="tag ${c.v}">${c.v==='accept'?'Accept':c.v==='reject'?'Reject':'No signal'}</span></td></tr>`).join('')}</tbody></table></div></div>
+    <div class="two sec"><div><h2 style="font-family:var(--cond);font-weight:600;font-size:20px;margin:0 0 10px">NPV profile</h2>${ch1}</div><div><h2 style="font-family:var(--cond);font-weight:600;font-size:20px;margin:0 0 10px">Recovering the outlay</h2>${ch2}</div></div>
+    <div class="sec"><h2>Workings</h2><div class="work">
+      Outlay C₀ = investment + working capital = ${inr(I0)} + ${inr(WC)} = ${inr(C0)}${S||WC?`<br>Final-year terminal flow = salvage + working capital released = ${inr(S)} + ${inr(WC)} = ${inr(S+WC)}`:''}<br>
+      PV of inflows = Σ CFₜ / (1 + ${pct(k)})ᵗ = ${inr(sumPV)}<br>
+      NPV = ${inr(sumPV)} − ${inr(C0)} = <b>${inr(NPV)}</b><br>
+      PI = ${inr(sumPV)} ÷ ${inr(C0)} = <b>${n2(PI,3)}</b><br>
+      ${pb?`Payback = ${pb.i} years + ${inr(C0-pb.prev)} still to recover ÷ ${inr(yrs[pb.i].cf)} in year ${pb.i+1} = <b>${n2(pb.yrs)} years</b>`:'Payback: the outlay is not recovered within the project life'}<br>
+      ${dpb?`Discounted payback = ${dpb.i} years + ${inr(C0-dpb.prev)} ÷ ${inr(yrs[dpb.i].pv)} PV in year ${dpb.i+1} = <b>${n2(dpb.yrs)} years</b>`:'Discounted payback: not recovered within the project life'}<br>
+      Average PAT = ${inr(sumPAT)} ÷ ${N} = ${inr(avgPAT)}; average investment = ${basis==='avg'?`½(${inr(I0)} − ${inr(S)}) + ${inr(S)} + ${inr(WC)}`:`${inr(I0)} + ${inr(WC)}`} = ${inr(avgInv)}<br>
+      ARR = ${inr(avgPAT)} ÷ ${inr(avgInv)} = <b>${pct(ARR)}</b><br>
+      IRR, the rate at which NPV = 0, solved numerically = <b>${irrs.length?irrs.map(r=>pct(r,3)).join(' and '):'none'}</b>${interp}</div></div>
+    <div class="sec"><h2>Year by year</h2><p class="d">Cumulative columns are shown after subtracting the outlay, so payback falls where they turn positive.</p>
+      <div class="scroll"><table class="tbl"><thead><tr><th>Year</th><th class="n">CFAT</th><th class="n">Terminal</th><th class="n">Total cash flow</th><th class="n">PV factor</th><th class="n">Present value</th><th class="n">Cumulative</th><th class="n">Cumulative PV</th><th class="n">PAT</th></tr></thead><tbody>
+      <tr><td>0</td><td class="n"></td><td class="n"></td><td class="n">${inr(-C0)}</td><td class="n">1.0000</td><td class="n">${inr(-C0)}</td><td class="n">${inr(-C0)}</td><td class="n">${inr(-C0)}</td><td class="n"></td></tr>
+      ${yrs.map(y=>`<tr><td>${y.t}</td><td class="n">${inr(y.cfat)}</td><td class="n">${y.term?inr(y.term):''}</td><td class="n">${inr(y.cf)}</td><td class="n">${y.pvf.toFixed(4)}</td><td class="n">${inr(y.pv)}</td><td class="n ${y.cum-C0>=0?'pos':''}">${inr(y.cum-C0)}</td><td class="n ${y.cumPV-C0>=0?'pos':''}">${inr(y.cumPV-C0)}</td><td class="n">${inr(y.pat)}</td></tr>`).join('')}
+      </tbody><tfoot><tr><td>Total</td><td class="n">${inr(yrs.reduce((a,y)=>a+y.cfat,0))}</td><td class="n">${inr(S+WC)}</td><td class="n">${inr(yrs.reduce((a,y)=>a+y.cf,0))}</td><td></td><td class="n">${inr(sumPV)}</td><td></td><td></td><td class="n">${inr(sumPAT)}</td></tr></tfoot></table></div></div>`);
+}
+function cbSet(o){$('#cb-name').value=o.name;$('#cb-i0').value=o.i0;$('#cb-wc').value=o.wc;$('#cb-sal').value=o.s;$('#cb-n').value=o.n;$('#cb-k').value=o.k;$('#cb-tpb').value=o.tpb;$('#cb-tarr').value=o.tarr;$('#cb-mode').value='cfat';$('#cb-arrb').value='avg';
+  $('#cb-years tbody').innerHTML='';cbBuildYears();$$('#cb-years .y-cf').forEach((e,i)=>e.value=o.cf[i]??'');cbAutoDep(true);}
+function cbSample(){cbSet({name:'Automatic packaging machine',i0:'5,00,000',wc:'',s:'50,000',n:'5',k:'12',tpb:'4',tarr:'',cf:['1,50,000','1,60,000','1,40,000','1,80,000','1,70,000']});}
+function cbReset(){cbSet({name:'',i0:'',wc:'',s:'',n:'',k:'',tpb:'',tarr:'',cf:[]});$('#cb-even').value='';clearErrs($('#tab2'));
+  showOut($('#cb-out'),emptyState('No project evaluated yet','Enter the investment, life, discount rate and yearly cash flows on the left, then evaluate the project.'));}
+$('#cb-calc').onclick=calcCB;$('#cb-sample').onclick=()=>{cbSample();calcCB();};$('#cb-reset').onclick=cbReset;
+
+/* ===================== TAB 3 : WORKING CAPITAL ===================== */
+function wcTimeline(p){
+  const W=900,H=170,l=96,r=20,maxD=Math.max(p.gross,p.cpp,1),sx=d=>l+d/maxD*(W-l-r);
+  const segs=[['Raw material',p.rm,C.green],['WIP',p.wip,C.green2],['Finished goods',p.fg,C.ochre],['Debtors',p.dr,C.indigo]];
+  let g='',x=0;
+  niceTicks(0,maxD,6).filter(v=>v<=maxD+1e-9).forEach(v=>{g+=`<line x1="${sx(v)}" x2="${sx(v)}" y1="8" y2="${H-28}" class="gl"/><text x="${sx(v)}" y="${H-12}" text-anchor="middle" class="tk">${v} d</text>`;});
+  g+=`<text x="0" y="31" class="al">Gross cycle</text>`;
+  segs.forEach(([n,d,c])=>{const w=Math.max(sx(x+d)-sx(x),0);g+=`<rect x="${sx(x)}" y="14" width="${Math.max(w-2,0)}" height="26" fill="${c}" rx="3"/>`;
+    const lbl=w>n.length*7+40?`${n} ${n2(d,0)}`:w>30?n2(d,0):'';if(lbl)g+=`<text x="${sx(x)+w/2-1}" y="31" text-anchor="middle" fill="#fff" font-size="12" font-weight="500" font-family="IBM Plex Sans,sans-serif">${lbl}</text>`;x+=d;});
+  g+=`<text x="0" y="73" class="al">Creditors</text><rect x="${sx(0)}" y="56" width="${Math.max(sx(p.cpp)-sx(0)-2,0)}" height="26" fill="${C.grey}" rx="3"/>${sx(p.cpp)-sx(0)>90?`<text x="${(sx(0)+sx(p.cpp))/2}" y="73" text-anchor="middle" fill="#fff" font-size="12" font-weight="500" font-family="IBM Plex Sans,sans-serif">Supplier credit ${n2(p.cpp,0)}</text>`:''}`;
+  g+=`<text x="0" y="115" class="al">Net cycle</text>`;
+  if(p.net>0)g+=`<rect x="${sx(p.cpp)}" y="98" width="${sx(p.gross)-sx(p.cpp)}" height="26" fill="none" stroke="${C.neg}" stroke-width="1.5" stroke-dasharray="5 3" rx="3"/><text x="${(sx(p.cpp)+sx(p.gross))/2}" y="115" text-anchor="middle" fill="${C.neg}" font-size="12" font-weight="500" font-family="IBM Plex Sans,sans-serif">${n2(p.net,1)} days financed by the firm</text>`;
+  else g+=`<text x="${sx(0)}" y="115" class="al" fill="${C.green}">Zero or negative (${n2(p.net,1)} days): suppliers finance the cycle</text>`;
+  return `<svg viewBox="0 0 ${W} ${H}" class="chart" role="img" aria-label="Operating cycle timeline">${g}</svg>`;
+}
+function calcWC(){
+  const root=$('#tab3');clearErrs(root);const errs=[],warns=[];
+  const pos={min:0,minEx:true},nn={min:0},opt={min:0,req:false},days=+$('#wc-days').value;
+  const RM=readNum($('#wc-rm'),'Raw material consumed',pos,errs),COP=readNum($('#wc-cop'),'Cost of production',pos,errs),COGS=readNum($('#wc-cogs'),'Cost of goods sold',pos,errs),
+        CS=readNum($('#wc-cs'),'Credit sales',pos,errs),CP=readNum($('#wc-cp'),'Credit purchases',pos,errs),
+        aRM=readNum($('#wc-arm'),'Raw material stock',nn,errs),aWIP=readNum($('#wc-awip'),'Work-in-progress',nn,errs),aFG=readNum($('#wc-afg'),'Finished goods',nn,errs),
+        aDR=readNum($('#wc-adr'),'Debtors',nn,errs),aCR=readNum($('#wc-acr'),'Creditors',nn,errs),
+        OE=readNum($('#wc-oe'),'Outstanding expenses',opt,errs),CASH=readNum($('#wc-cash'),'Minimum cash',opt,errs),MG=readNum($('#wc-mg'),'Safety margin',{min:0,max:100,req:false},errs)/100;
+  const tg={};[['rm','Raw material target'],['wip','Work-in-progress target'],['fg','Finished goods target'],['dr','Debtors target'],['cr','Creditors target']].forEach(([k,l])=>tg[k]=readNum($('#wt-'+k),l,{min:0,max:days},errs));
+  const out=$('#wc-out');
+  if(errs.length){showOut(out,msgBox(errs,[]));return;}
+  if(COP<RM)warns.push('Cost of production is lower than raw material consumed; it normally includes materials plus conversion costs.');
+  if(CS<COGS*0.5)warns.push('Credit sales are well below cost of goods sold. That is fine if most sales are for cash.');
+  const b={rm:RM/days,wip:COP/days,fg:COGS/days,dr:CS/days,cr:CP/days};
+  const p={rm:aRM/b.rm,wip:aWIP/b.wip,fg:aFG/b.fg,dr:aDR/b.dr,cpp:aCR/b.cr};p.gross=p.rm+p.wip+p.fg+p.dr;p.net=p.gross-p.cpp;
+  const cycles=p.net>0?days/p.net:null;
+  const CA=aRM+aWIP+aFG+aDR+CASH,CL=aCR+OE,NWC=CA-CL,NWCm=NWC*(1+MG);
+  const dailyOp=COGS/days,WCB=dailyOp*p.net+CASH,WCBm=WCB*(1+MG);
+  const comp=[
+    {k:'rm',n:'Raw material holding',f:'Average stock ÷ daily consumption',bal:aRM,base:RM,d:p.rm},
+    {k:'wip',n:'Work-in-progress',f:'Average WIP ÷ daily cost of production',bal:aWIP,base:COP,d:p.wip},
+    {k:'fg',n:'Finished goods holding',f:'Average stock ÷ daily COGS',bal:aFG,base:COGS,d:p.fg},
+    {k:'dr',n:'Debtors collection',f:'Average debtors ÷ daily credit sales',bal:aDR,base:CS,d:p.dr},
+    {k:'cr',n:'Creditors payment',f:'Average creditors ÷ daily credit purchases',bal:aCR,base:CP,d:p.cpp}];
+  const wi=comp.map(c=>{const t=tg[c.k],dd=c.k==='cr'?t-c.d:c.d-t;return{...c,t,dd,funds:dd*b[c.k]};});
+  const freed=wi.reduce((a,w)=>a+w.funds,0),newNet=tg.rm+tg.wip+tg.fg+tg.dr-tg.cr;
+  const S=[],ex=(d,c)=>`Bringing it down to ${d} days would free about <b>${inr(c)}</b>.`,sev=(a,t)=>a>t*1.5?'high':'med';
+  if(p.rm>tg.rm)S.push({s:sev(p.rm,tg.rm),h:`Raw material sits for ${n2(p.rm,1)} days, against a target of ${tg.rm}`,i:ex(tg.rm,(p.rm-tg.rm)*b.rm),l:['Order in economic order quantities and set re-order, minimum and maximum levels','Move fast-moving materials to just-in-time or vendor-managed supply','Use ABC analysis to control high-value items tightly','Clear obsolete and slow-moving materials']});
+  if(p.wip>tg.wip)S.push({s:sev(p.wip,tg.wip),h:`Work-in-progress takes ${n2(p.wip,1)} days, against a target of ${tg.wip}`,i:ex(tg.wip,(p.wip-tg.wip)*b.wip),l:['Find and clear production bottlenecks','Run smaller batches with pull-based scheduling','Tighten production planning to cut idle and waiting time']});
+  if(p.fg>tg.fg)S.push({s:sev(p.fg,tg.fg),h:`Finished goods wait ${n2(p.fg,1)} days to be sold, against a target of ${tg.fg}`,i:ex(tg.fg,(p.fg-tg.fg)*b.fg),l:['Forecast demand better and produce to match sales','Make low-volume or custom products to order','Clear slow-moving stock with targeted schemes','Speed up dispatch and distribution']});
+  if(p.dr>tg.dr)S.push({s:sev(p.dr,tg.dr),h:`Customers take ${n2(p.dr,1)} days to pay, against a target of ${tg.dr}`,i:ex(tg.dr,(p.dr-tg.dr)*b.dr),l:['Assess credit with the five Cs and set a limit for each customer','Offer a cash discount for early payment, such as 2/10 net 30','Keep an ageing schedule and chase overdue accounts','Turn receivables into cash through factoring, bill discounting or TReDS','Invoice on dispatch and accept UPI or NEFT payments']});
+  if(p.cpp<tg.cr)S.push({s:'med',h:`Suppliers are paid in ${n2(p.cpp,1)} days, against a target of at least ${tg.cr}`,i:`Stretching to ${tg.cr} days adds about <b>${inr((tg.cr-p.cpp)*b.cr)}</b> of interest-free supplier credit.`,l:['Negotiate longer terms with key suppliers','Buy from fewer suppliers to gain bargaining power','Pay early only when the cash discount is worth more than the cost of capital']});
+  if(p.cpp>90)S.push({s:'high',h:`Paying suppliers after ${n2(p.cpp,1)} days carries risk`,i:'Very long payment periods have costs of their own.',l:['Supplier relations suffer, supplies can be interrupted and cash discounts are lost','Micro and small suppliers must be paid within 45 days under the MSMED Act; late payments attract interest, and the tax deduction for them is deferred until they are paid']});
+  if(p.dr>p.cpp)S.push({s:'info',h:`Customers pay after ${n2(p.dr,1)} days, but suppliers are paid after ${n2(p.cpp,1)}`,i:'The firm pays out before it collects, and has to fund that gap itself.',l:['Narrow the gap between the collection and payment periods']});
+  if(p.net<=0)S.push({s:'ok',h:'The net operating cycle is zero or negative',i:'Supplier credit funds the whole cycle. That is efficient while supplier relations stay healthy.',l:['Keep current terms and watch liquidity ratios']});
+  if(!S.some(x=>x.s==='high'||x.s==='med'))S.push({s:'ok',h:'Every stage is within its target',i:'Working capital is being managed well against these benchmarks.',l:['Review monthly and compare the targets with industry averages']});
+  S.push({s:'info',h:'Financing the requirement',i:'Match each source of funds to how long the need lasts.',l:['Fund permanent working capital with long-term money such as equity or term loans','Fund seasonal needs with cash credit, overdraft or commercial paper',`Hold a safety margin${MG?` (${pct(MG,0)} here)`:''} against demand and price shocks`]});
+  showOut(out,msgBox([],warns)+`
+    <p class="ro-k">Net operating cycle</p>
+    <div class="ro-fig ${p.net<=0?'pos':''}">${n2(p.net,1)} days</div>
+    <p class="ro-sub">The firm itself finances each rupee of operating cost for ${n2(Math.max(p.net,0),1)} days, about ${cycles?n2(cycles,1):'unlimited'} cycles a year. Working capital needed: <b>${inr(NWCm)}</b> on balances held.</p>
+    <dl class="stats">
+      <div class="stat"><dt>Gross operating cycle</dt><dd>${n2(p.gross,1)} d</dd><small>before supplier credit</small></div>
+      <div class="stat"><dt>Working capital, balances</dt><dd>${inrS(NWCm)}</dd><small>current assets − liabilities${MG?' + margin':''}</small></div>
+      <div class="stat"><dt>Working capital, cycle method</dt><dd>${inrS(WCBm)}</dd><small>daily cost × net cycle</small></div>
+      <div class="stat ${freed>0?'pos':''}"><dt>Freed at target days</dt><dd>${inrS(freed)}</dd><small>net cycle down to ${n2(newNet,0)} d</small></div>
+    </dl>
+    <div class="sec"><h2>Where the days go</h2>${wcTimeline(p)}</div>
+    <div class="sec"><h2>Each stage of the cycle</h2>
+      <div class="scroll"><table class="tbl"><thead><tr><th>Stage</th><th class="n">Average balance</th><th class="n">Annual base</th><th class="n">Per day</th><th class="n">Days</th><th class="n">Turnover</th></tr></thead><tbody>
+      ${comp.map(c=>`<tr><td>${c.n}<small>${c.f}: ${inr(c.bal)} ÷ ${inr(c.base/days,2)}</small></td><td class="n">${inr(c.bal)}</td><td class="n">${inr(c.base)}</td><td class="n">${inr(c.base/days,2)}</td><td class="n"><b>${n2(c.d,2)}</b></td><td class="n">${c.bal?n2(c.base/c.bal,2)+'×':''}</td></tr>`).join('')}
+      </tbody><tfoot><tr><td colspan="4">Gross cycle: ${n2(p.rm,2)} + ${n2(p.wip,2)} + ${n2(p.fg,2)} + ${n2(p.dr,2)}</td><td class="n">${n2(p.gross,2)}</td><td></td></tr>
+      <tr><td colspan="4" style="border-top:0">Net cycle: ${n2(p.gross,2)} − ${n2(p.cpp,2)}</td><td class="n" style="border-top:0">${n2(p.net,2)}</td><td style="border-top:0"></td></tr></tfoot></table></div></div>
+    <div class="two sec">
+      <div><h2 style="font-family:var(--cond);font-weight:600;font-size:20px;margin:0 0 10px">From the balance sheet</h2><table class="tbl"><tbody>
+        <tr><td>Raw material</td><td class="n">${inr(aRM)}</td></tr><tr><td>Work-in-progress</td><td class="n">${inr(aWIP)}</td></tr><tr><td>Finished goods</td><td class="n">${inr(aFG)}</td></tr><tr><td>Debtors</td><td class="n">${inr(aDR)}</td></tr><tr><td>Minimum cash</td><td class="n">${inr(CASH)}</td></tr>
+        <tr><td><b>Current assets</b></td><td class="n"><b>${inr(CA)}</b></td></tr><tr><td>Less creditors</td><td class="n">${inr(-aCR)}</td></tr><tr><td>Less outstanding expenses</td><td class="n">${inr(-OE)}</td></tr>
+        <tr><td><b>Net working capital</b></td><td class="n"><b>${inr(NWC)}</b></td></tr><tr><td>Safety margin ${pct(MG,0)}</td><td class="n">${inr(NWC*MG)}</td></tr></tbody>
+        <tfoot><tr><td>Requirement</td><td class="n">${inr(NWCm)}</td></tr></tfoot></table></div>
+      <div><h2 style="font-family:var(--cond);font-weight:600;font-size:20px;margin:0 0 10px">From the operating cycle</h2><table class="tbl"><tbody>
+        <tr><td>Annual operating cost (COGS)</td><td class="n">${inr(COGS)}</td></tr><tr><td>Per day, over ${days} days</td><td class="n">${inr(dailyOp,2)}</td></tr><tr><td>Times net cycle</td><td class="n">${n2(p.net,2)} d</td></tr>
+        <tr><td>Funds tied up in the cycle</td><td class="n">${inr(dailyOp*p.net)}</td></tr><tr><td>Plus minimum cash</td><td class="n">${inr(CASH)}</td></tr><tr><td>Safety margin ${pct(MG,0)}</td><td class="n">${inr(WCB*MG)}</td></tr></tbody>
+        <tfoot><tr><td>Requirement</td><td class="n">${inr(WCBm)}</td></tr></tfoot></table>
+        <p class="hint">The balance-sheet method carries debtors at sales value; the cycle method costs everything at COGS, so the two can differ.</p></div>
+    </div>
+    <div class="sec"><h2>If every stage hit its target</h2>
+      <div class="scroll"><table class="tbl"><thead><tr><th>Stage</th><th class="n">Now</th><th class="n">Target</th><th class="n">Days saved</th><th class="n">Per day</th><th class="n">Funds freed</th></tr></thead><tbody>
+      ${wi.map(w=>`<tr><td>${w.n}</td><td class="n">${n2(w.d,1)}</td><td class="n">${n2(w.t,1)}</td><td class="n">${n2(w.dd,1)}</td><td class="n">${inr(b[w.k],2)}</td><td class="n ${w.funds>=0?'pos':'neg'}">${inr(w.funds)}</td></tr>`).join('')}
+      </tbody><tfoot><tr><td colspan="5">Net cycle ${n2(p.net,1)} to ${n2(newNet,1)} days</td><td class="n">${inr(freed)}</td></tr></tfoot></table></div>
+      <p class="hint">A negative figure means the target is looser than current performance and would need extra funds.</p></div>
+    <div class="sec"><h2>How to reduce the requirement</h2>
+      ${S.map(x=>`<div class="sugg ${x.s}"><div><h4>${x.h}</h4><div class="imp">${x.i}</div><ul>${x.l.map(y=>`<li>${y}</li>`).join('')}</ul></div></div>`).join('')}</div>`);
+}
+const WC_IDS=['wc-rm','wc-cop','wc-cogs','wc-cs','wc-cp','wc-arm','wc-awip','wc-afg','wc-adr','wc-acr','wc-oe','wc-cash','wc-mg'];
+const WT_DEF={rm:30,wip:10,fg:30,dr:45,cr:45};
+function wcSample(){const v=['36,00,000','60,00,000','58,00,000','72,00,000','38,00,000','4,50,000','1,50,000','6,00,000','12,00,000','3,80,000','50,000','1,00,000','10'];
+  WC_IDS.forEach((id,i)=>$('#'+id).value=v[i]);$('#wc-days').value='360';Object.entries(WT_DEF).forEach(([k,d])=>$('#wt-'+k).value=d);}
+function wcReset(){WC_IDS.forEach(id=>$('#'+id).value='');Object.entries(WT_DEF).forEach(([k,d])=>$('#wt-'+k).value=d);clearErrs($('#tab3'));
+  showOut($('#wc-out'),emptyState('No estimate yet','Enter the annual figures and average balances on the left, then estimate working capital.'));}
+$('#wc-calc').onclick=calcWC;$('#wc-sample').onclick=()=>{wcSample();calcWC();};$('#wc-reset').onclick=wcReset;
+
+[['tab1','#coc-calc'],['tab2','#cb-calc'],['tab3','#wc-calc']].forEach(([t,b])=>$('#'+t).addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'&&!e.target.isContentEditable){e.preventDefault();$(b).click();}}));
+cocSample();cbSample();wcSample();calcCOC();calcCB();calcWC();
+</script>
+</body>
+</html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FinDash · Financial decision dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F2F3EF;--white:#FFFFFF;--ink:#18211D;--muted:#646E68;--faint:#8D968F;--line:#DCE0DA;--field:#EEF0EB;
+  --green:#0F5D45;--green-2:#E2EDE7;--ochre:#A3622B;--indigo:#3D5A9E;
+  --pos:#17784C;--neg:#B3261E;--neg-2:#FBEAE8;--warn:#8A5A00;--warn-2:#FBF1DC;
+  --sans:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;
+  --cond:"IBM Plex Sans Condensed","Arial Narrow","Segoe UI",sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:var(--sans);font-size:14.5px;line-height:1.5;color:var(--ink);background:var(--paper);height:100vh;display:flex;flex-direction:column;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+[hidden]{display:none!important}
+
+/* header */
 .top{flex:none;display:flex;align-items:center;gap:32px;padding:0 28px;height:62px;background:var(--white);border-bottom:1px solid var(--line)}
 .brand{display:flex;align-items:center;gap:10px;min-width:190px}
 .mark{width:30px;height:30px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-weight:600;font-size:15px}
